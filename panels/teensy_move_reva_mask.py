@@ -8,7 +8,8 @@ where the panel says "Boy". It's only a mask: the panel behind it is the structu
 Everything is placed from Boy Rev A's panel (teensy_move_reva.FaceplateParams), so a mask can't drift from the
 panel it covers. The labels use the panel's font and size; they sit 0.4 mm lower than the panel's, to clear the
 wider holes the Befaco Bananuts need, and the sheet hides the panel's own wherever they go.
-MENU moves to just above the encoder: on the panel it sits 10 mm below, crowding the CLK jack.
+MENU sits just under the encoder (David, 2026-11-21: under, not above), nearer it than on the panel, where it is
+10 mm below and crowds the CLK jack.
 
 Printing: as the panels, face up, the letters raised `label_height` on top of a `thickness` sheet; one
 filament change at Z = thickness prints them white (panels/README.md).
@@ -80,7 +81,7 @@ class MaskParams:
 	screw_clear_d: float = 5.0     # the screen screws' heads: the bay reaches this far round each
 	bay_corner_r: float = 1.0
 	menu: str = "MENU"
-	menu_gap: float = 1.0          # from the encoder hole's edge to MENU's lower edge
+	menu_gap: float = 1.0          # from the encoder hole's edge to MENU's upper edge
 	min_gap: float = 0.6           # the checks: a label to an opening or the edge
 	min_web: float = 1.0           # ...and the mask between two openings, or an opening and the edge
 	min_cover: float = 0.4         # ...and over the panel's own labels: the rack screws' play in their slots
@@ -166,10 +167,10 @@ def texts(m: MaskParams) -> list[tuple[str, float, float, float]]:
 	for i in JACKS:
 		if m.labels[i].strip():
 			out.append((m.labels[i], pts[i][0] + dx, pts[i][1] + dy, PANEL.label_size))
-	# MENU just above the encoder: the hole's top edge, the gap, then half the letters' height
+	# MENU just under the encoder: the hole's bottom edge, the gap, then half the letters' height
 	ex, ey = pts[ENCODER]
 	h = _text_height(m.menu, PANEL.label_size)
-	out.append((m.menu, ex, ey + m.encoder_clear_d / 2 + m.menu_gap + h / 2, PANEL.label_size))
+	out.append((m.menu, ex, ey - m.encoder_clear_d / 2 - m.menu_gap - h / 2, PANEL.label_size))
 	# the app's name where the panel says "Boy", Eight4aWish where it does (flip_y puts "bottom" at the top)
 	out.append((m.app, *PANEL.brand_bottom_pos(), PANEL.brand_size))
 	out.append((PANEL.brand_text_top, *PANEL.brand_top_pos(), PANEL.brand_size))
