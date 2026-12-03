@@ -1,6 +1,6 @@
 """Boy on the analogue board Rev A (Teensy 4.1) — N8Synth 10HP 3x6 panel.
 
-The hand-built Move companion's panel (teensy_move.py, printed "Boy"), adapted for Boy on the Teensy 4.1 and
+Move companion's panel (teensy_move.py, printed "Boy"), adapted for Boy on the Teensy 4.1 and
 the analogue board Rev A (built as "Boy2"), with a push encoder and TRS MIDI
 in. The cell-by-cell deck layout is stage 8 of eurorack_electronics'
 docs/analogue_board_bringup.md.
