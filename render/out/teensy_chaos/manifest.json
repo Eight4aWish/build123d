@@ -34,7 +34,7 @@
       "x": 10.040845506000002,
       "y": 70.81874981600001,
       "kind": "jack",
-      "label": "TUNE",
+      "label": "CHAOS",
       "nut": "nut_black"
     },
     {
@@ -57,7 +57,7 @@
       "x": 10.040845506000002,
       "y": 53.548743716000004,
       "kind": "jack",
-      "label": "CHAOS",
+      "label": "TAME",
       "nut": "nut_black"
     },
     {

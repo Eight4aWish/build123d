@@ -3,13 +3,14 @@
 Product name "Secret" since 2026-12-10 (David: render it with Secret as the module name, for
 the Secret video). The hardware ran the Chaos firmware until 2026-11-11 and the printed panel
 on the module still reads TeensyChaos, with RATE, DEPTH and ASGN where this file now has the
-Secret firmware's jobs for those controls: TUNE, TAME and TUNE CV (eurorack_modules
+Secret firmware's jobs for those controls (eurorack_modules
 docs/TEENSY_CHAOS.md). The file keeps its hardware-descriptive name; the old lettering is in
 git history.
 
-From the top the pots read TUNE, CHAOS, CHAR, TAME, the Alchemy Lab's order (David,
-2026-12-10), each with its CV jack beside it. That is the firmware's order from the same day
-(eurorack_modules src/teensy_chaos/main.cpp); before it the top two were CHAOS then TUNE.
+From the top the pots read TUNE, CHAOS, CHAR, TAME, the Alchemy Lab's order, and the jacks
+beside them CHAOS, TAME, V/OCT, GATE: the Alchemy Lab's four inputs (David, 2026-12-10). That
+is the firmware's source from the same day (eurorack_modules src/teensy_chaos/main.cpp);
+before it the top two pots were CHAOS then TUNE and the second jack was a second pitch input.
 Printables: exports/panels/secret_teensy_base.stl and secret_teensy_labels.stl.
 
 This script was created by extracting the true panel rectangle and feature locations
@@ -215,9 +216,9 @@ class FaceplateParams:
 		# Row 2:
 		"",            "",   "X",
 		# Row 3:
-		"TUNE",            "TUNE",   "Y",
+		"CHAOS",            "TUNE",   "Y",
 		# Row 4:
-		"CHAOS",           "CHAOS",  "OUT-L",
+		"TAME",           "CHAOS",  "OUT-L",
 		# Row 5:
 		"V/OCT",           "CHAR",  "OUT-R",
 		# Row 6 (bottom):
