@@ -7,6 +7,11 @@ Secret firmware's jobs for those controls: TUNE, TAME and TUNE CV (eurorack_modu
 docs/TEENSY_CHAOS.md). The file keeps its hardware-descriptive name; the old lettering is in
 git history.
 
+From the top the pots read TUNE, CHAOS, CHAR, TAME, the Alchemy Lab's order (David,
+2026-12-10), each with its CV jack beside it. That is the firmware's order from the same day
+(eurorack_modules src/teensy_chaos/main.cpp); before it the top two were CHAOS then TUNE.
+Printables: exports/panels/secret_teensy_base.stl and secret_teensy_labels.stl.
+
 This script was created by extracting the true panel rectangle and feature locations
 from the provided KiCad/PCBNEW SVG output ("label template").
 
@@ -210,9 +215,9 @@ class FaceplateParams:
 		# Row 2:
 		"",            "",   "X",
 		# Row 3:
-		"CHAOS",            "CHAOS",   "Y",
+		"TUNE",            "TUNE",   "Y",
 		# Row 4:
-		"TUNE",           "TUNE",  "OUT-L",
+		"CHAOS",           "CHAOS",  "OUT-L",
 		# Row 5:
 		"V/OCT",           "CHAR",  "OUT-R",
 		# Row 6 (bottom):
