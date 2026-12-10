@@ -49,7 +49,7 @@ MARGIN = 36              # grey border thickness
 
 def main() -> None:
     # Outer light-grey rectangle, then the near-black inner rectangle — same
-    # framing as teensy_chaos_flat etc. The menu and panel sit on the black.
+    # framing as teensy_secret_flat etc. The menu and panel sit on the black.
     img = Image.new("RGB", (W, H), OUTER)
     d = ImageDraw.Draw(img)
     d.rectangle([MARGIN, MARGIN, W - MARGIN, H - MARGIN], fill=INNER)

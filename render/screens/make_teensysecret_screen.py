@@ -23,7 +23,7 @@ library's fixed work, which the screen's figure includes.
 Until 2026-12-10 this drew the Chaos firmware's screen (LORENZ, r, s, dt, dp); that is in git
 history.
 
-Output: render/out/teensy_chaos/teensy_chaos_screen.png
+Output: render/out/teensy_secret/teensy_secret_screen.png
 """
 
 from __future__ import annotations
@@ -106,9 +106,9 @@ def main() -> None:
     mask = big.convert("L").point(lambda v: 255 if v > 127 else 0)
     rgb.paste(Image.new("RGB", big.size, ON), (0, 0), mask)
 
-    out_dir = Path(__file__).resolve().parents[1] / "out" / "teensy_chaos"
+    out_dir = Path(__file__).resolve().parents[1] / "out" / "teensy_secret"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out = out_dir / "teensy_chaos_screen.png"
+    out = out_dir / "teensy_secret_screen.png"
     rgb.save(out)
     print(f"wrote {out}  ({rgb.size[0]}x{rgb.size[1]}), load {cpu}, {t['name']} at {hz:.1f} Hz")
 

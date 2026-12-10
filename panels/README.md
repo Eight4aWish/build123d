@@ -54,7 +54,7 @@ in [../exports/pcb/](../exports/pcb/).
 | `pico2w_onclite.py` | OnCLite (N8Synth 6HP, Pico 2 W) | 6HP, 2×N | Name maps to the matching eurorack repo; docstring/argparse text still say generic "N8Synth 6HP" |
 | `seed_panel.py` | Seeed XIAO RP2040 | 8HP Intellijel 1U | Tactile switch + 3 mm LED; includes retainer fit variants |
 | `seed_recorder_panel.py` | Seed Recorder | 8HP Intellijel 1U | |
-| `teensy_chaos.py` | Secret (Teensy), once Chaos | 10HP, 3×6 | Derived from a KiCad/PCBNEW label-template SVG. Lettered for the Secret firmware since 2026-12-10 (TUNE, CHAOS, CHAR, TAME from the top); printables are `exports/panels/secret_teensy_base.stl` and `secret_teensy_labels.stl`, and the Chaos ones are in `exports/panels/old/` |
+| `teensy_secret.py` | Secret (Teensy), once Chaos (the file was `teensy_chaos.py`) | 10HP, 3×6 | Derived from a KiCad/PCBNEW label-template SVG. Lettered for the Secret firmware since 2026-12-10 (TUNE, CHAOS, CHAR, TAME from the top); printables are `exports/panels/teensy_secret_base.stl` and `teensy_secret_labels.stl`, and the Chaos ones are in `exports/panels/old/` |
 | `teensy_expander.py` | Teensy Expander | 6HP, 2×N | Based on N8Synth 6HP. Retired with Move companion, 2026-11-05 |
 | `teensy_move.py` | Move companion (printed "Boy"), retired 2026-11-05 | 10HP, 3×6 | Derived from a KiCad/PCBNEW label-template SVG. Renamed from "TeensyMove" (trademark). Boy Rev A's panel inherits from it |
 | `teensy_move_reva.py` | Boy on the analogue board Rev A | 10HP, 3×6 | Subclasses Boy's `FaceplateParams`: a 7.5 mm encoder hole in place of MENU's button, the screen 1 mm further left, the Rev A labels. Deck layout: eurorack_electronics `docs/analogue_board_bringup.md`, stage 8 |
@@ -62,7 +62,7 @@ in [../exports/pcb/](../exports/pcb/).
 | `teensy_move_reva_mask_old.py` | The 5 Nov masks (Warps, Chordal), superseded | 49.9 x 97 mm, 1.6 mm | A card over the CV and gate jacks only, on thumbscrews in the two lower slots. Kept as the record; writes to `exports/panels/old/` |
 | `tiliqua.py` | Tiliqua (apf.audio) | 6HP | Render-only, like `ksoloti_biggenes.py`: their product and their panel, modelled so it can appear in the same visual language. Measured from their published CAD |
 
-> Note: `teensy_chaos.py`, `teensy_move.py` and `teensy_move_reva.py` have no default
+> Note: `teensy_secret.py`, `teensy_move.py` and `teensy_move_reva.py` have no default
 > export paths — export with explicit `--stl-base`/`--stl-labels` paths, named after the
 > product (`chaos_*.stl`, `boy_*.stl`, `boy2_*.stl`).
 

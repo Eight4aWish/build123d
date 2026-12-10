@@ -1,5 +1,5 @@
 {
-  "module": "teensy_chaos",
+  "module": "teensy_secret",
   "panel_w": 50.5,
   "panel_h": 128.5,
   "thickness": 2.0,
@@ -151,7 +151,7 @@
       "w": 23.0,
       "h": 11.5,
       "dy": 0.0,
-      "image": "teensy_chaos_screen.png"
+      "image": "teensy_secret_screen.png"
     }
   ],
   "stl": {

@@ -4,14 +4,14 @@ Product name "Secret" since 2026-12-10 (David: render it with Secret as the modu
 the Secret video). The hardware ran the Chaos firmware until 2026-11-11 and the printed panel
 on the module still reads TeensyChaos, with RATE, DEPTH and ASGN where this file now has the
 Secret firmware's jobs for those controls (eurorack_modules
-docs/TEENSY_CHAOS.md). The file keeps its hardware-descriptive name; the old lettering is in
-git history.
+docs/TEENSY_CHAOS.md). The file was teensy_chaos.py until that day; the old lettering is in
+git history under that name.
 
 From the top the pots read TUNE, CHAOS, CHAR, TAME, the Alchemy Lab's order, and the jacks
 beside them CHAOS, TAME, V/OCT, GATE: the Alchemy Lab's four inputs (David, 2026-12-10). That
 is the firmware's source from the same day (eurorack_modules src/teensy_chaos/main.cpp);
 before it the top two pots were CHAOS then TUNE and the second jack was a second pitch input.
-Printables: exports/panels/secret_teensy_base.stl and secret_teensy_labels.stl.
+Printables: exports/panels/teensy_secret_base.stl and teensy_secret_labels.stl.
 
 This script was created by extracting the true panel rectangle and feature locations
 from the provided KiCad/PCBNEW SVG output ("label template").
@@ -32,14 +32,14 @@ Notes:
   and where the OLED cutout should go.
 
 Run:
-  ./.venv/bin/python n8synth_10HP.py
+  ./.venv/bin/python panels/teensy_secret.py
 
-Export (optional):
-  ./.venv/bin/python n8synth_10HP.py --export-mode base   --stl-base n8_10hp_base.stl
-  ./.venv/bin/python n8synth_10HP.py --export-mode labels --stl-labels n8_10hp_labels.stl
+Export the two printables:
+  ./.venv/bin/python panels/teensy_secret.py --export-mode base   --stl-base exports/panels/teensy_secret_base.stl
+  ./.venv/bin/python panels/teensy_secret.py --export-mode labels --stl-labels exports/panels/teensy_secret_labels.stl
 
 Paper template (1:1):
-  ./.venv/bin/python n8synth_10HP.py --template-svg n8_10hp_template.svg
+  ./.venv/bin/python panels/teensy_secret.py --template-svg teensy_secret_template.svg
 """
 
 from __future__ import annotations

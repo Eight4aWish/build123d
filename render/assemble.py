@@ -583,7 +583,7 @@ def build_assembly(module_name: str):
     # Screen.
     screens: list[dict] = []
     if getattr(params, "screen_enable", False) and hasattr(params, "screen_geometry"):
-        # Panel-cut window with 4 mounting bolts (e.g. teensy_chaos): emissive
+        # Panel-cut window with 4 mounting bolts (e.g. teensy_secret): emissive
         # plane recessed in the window, silver bolts at the mount holes.
         (scx, scy), mount_pts = params.screen_geometry()
         sw = float(getattr(params, "screen_w", 24.0)) - 1.0
