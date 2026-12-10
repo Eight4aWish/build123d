@@ -1,21 +1,36 @@
-"""Generate the Teensy Chaos OLED screen (128x64) as an emissive texture.
+"""Generate the Teensy module's OLED screen (128x64) as an emissive texture: Secret's play screen.
 
-Reproduces the running screen from eurorack_modules/src/teensy-chaos/main.cpp:
-a phase-space attractor plot in the top 32 rows, then three text rows of
-parameters. Here the LORENZ mode is synthesised — the plot is X vs (Z-rho),
-exactly what the firmware plots (getX/getY), integrated with RK4.
+Drawn as eurorack_modules/src/teensy_chaos/main.cpp draws it, from the engine itself:
 
-  [ Lorenz butterfly, top 32px ]
-  LORENZ            r:28.0     (y=34)
-  s:10.00     dt:0.0020        (y=44)
-  dp:0.50     L5 R4            (y=54)
+  A1 [ the last 96 points of the voice, top 32 rows ]  2%     bank and place; peak audio load
+  ROSSLER                                            (y=34)   the model (GATE at x=104 when gated)
+  c:5.70      a:0.20                                 (y=44)   CHAOS and CHAR, with the model's labels
+  27.5Hz      TAME 0.00                              (y=54)   the pitch playing, and TAME
+
+The points, the labels and the plot window come from chaos_core's `tools/screentake.cpp`,
+which plays the model through Voice::setPitch() as the firmware does and samples it once per
+pass of the firmware's loop (four ADS1115 conversions, about 4.65 ms). It is built here from
+the sibling repo eurorack_daisy_patch_init. The setting is bank A's first model, Rössler, with
+TAME at 0 and TUNE fully down (27.5 Hz): the loop then catches about eight points a turn, so
+the 96 dots trace the spiral. At 155 Hz (TUNE at noon) it catches under two a turn and the
+same screen is a scatter of dots.
+
+The load figure is worked out, not read from a module: the voice's steps per sample times the
+230 cycles a Rössler step costs on the Teensy (docs/TEENSY_CHAOS.md, bench of 2026-12-09),
+over the 13,605 cycles in one sample at 600 MHz and 44.1 kHz.
+
+Until 2026-12-10 this drew the Chaos firmware's screen (LORENZ, r, s, dt, dp); that is in git
+history.
 
 Output: render/out/teensy_chaos/teensy_chaos_screen.png
 """
 
 from __future__ import annotations
 
+import json
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
@@ -27,59 +42,64 @@ W, H = 128, 64
 SCALE = 6
 ON = (225, 238, 255)
 OFF = (0, 0, 0)
-
-# Lorenz parameters (firmware defaults).
-SIGMA, RHO, BETA = 10.0, 28.0, 2.667
-# Display normalisation (firmware: xMin/xRange, yMin/yRange for z-rho).
-X_MIN, X_RANGE = -20.0, 40.0
-Y_MIN, Y_RANGE = -28.0, 55.0
 PLOT_W, PLOT_H = 128, 32
 
+CHAOS_CORE = Path.home() / "GitHub" / "eurorack_daisy_patch_init" / "common" / "chaos_core"
 
-def lorenz_points(n: int = 900, dt: float = 0.006, warmup: int = 2500):
-    x, y, z = 0.1, 0.0, 0.0
+# What the screen shows: bank A, first place.
+MODEL, BANK, SLOT = 0, "A", 1
+CHAOS, CHAR, HZ, TAME = 5.7, 0.2, 27.5, 0.0     # Rössler's c and a; TUNE fully down (A0)
+CYCLES_PER_STEP = 230                            # Rössler on the Teensy, measured
+CYCLES_PER_SAMPLE = 600e6 / 44100
 
-    def deriv(x, y, z):
-        return (SIGMA * (y - x), x * (RHO - z) - y, x * y - BETA * z)
 
-    def rk4(x, y, z):
-        k1 = deriv(x, y, z)
-        k2 = deriv(x + 0.5 * dt * k1[0], y + 0.5 * dt * k1[1], z + 0.5 * dt * k1[2])
-        k3 = deriv(x + 0.5 * dt * k2[0], y + 0.5 * dt * k2[1], z + 0.5 * dt * k2[2])
-        k4 = deriv(x + dt * k3[0], y + dt * k3[1], z + dt * k3[2])
-        return (
-            x + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
-            y + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
-            z + dt / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]),
-        )
-
-    for _ in range(warmup):
-        x, y, z = rk4(x, y, z)
-    pts = []
-    for _ in range(n):
-        x, y, z = rk4(x, y, z)
-        pts.append((x, z - RHO))  # firmware getX(), getY()=z-rho
-    return pts
+def take() -> dict:
+    """Build and run chaos_core's screentake for the setting above."""
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp) / "screentake"
+        subprocess.run(
+            ["g++", "-O2", "-std=c++17", "-I", "include", "-I", "tools",
+             "tools/screentake.cpp", "src/Registry.cpp", "-o", str(exe)],
+            cwd=CHAOS_CORE, check=True)
+        out = subprocess.run([str(exe), str(MODEL), str(CHAOS), str(CHAR), str(HZ), str(TAME)],
+                             check=True, capture_output=True, text=True).stdout
+    return json.loads(out)
 
 
 def main() -> None:
+    t = take()
     font = load_font()
     img = Image.new("1", (W, H), 0)
     px = img.load()
 
-    for (gx, gy) in lorenz_points():
-        sx = int((gx - X_MIN) * (PLOT_W - 1) / X_RANGE)
-        sy = int((gy - Y_MIN) * (PLOT_H - 1) / Y_RANGE)
-        sy = PLOT_H - 1 - sy  # firmware flips Y
-        if 0 <= sx < PLOT_W and 0 <= sy < PLOT_H:
-            px[sx, sy] = 1
+    # The trail, through the model's plot window, Y flipped: as the firmware.
+    for gx, gy in t["points"]:
+        sx = int(min(max((gx - t["xMin"]) * (PLOT_W - 1) / t["xRange"], 0), PLOT_W - 1))
+        sy = (gy - t["yMin"]) * (PLOT_H - 1) / t["yRange"]
+        sy = int(min(max(PLOT_H - 1 - sy, 0), PLOT_H - 1))
+        px[sx, sy] = 1
 
-    draw_string(px, 0, 34, "LORENZ", font)
-    draw_string(px, 78, 34, "r:28.0", font)
-    draw_string(px, 0, 44, "s:10.00", font)
-    draw_string(px, 72, 44, "dt:0.0020", font)
-    draw_string(px, 0, 54, "dp:0.50", font)
-    draw_string(px, 72, 54, "L5 R4", font)
+    def clear(x0: int, y0: int, w: int, h: int) -> None:
+        for y in range(y0, y0 + h):
+            for x in range(max(x0, 0), min(x0 + w, W)):
+                px[x, y] = 0
+
+    # Bank and place, top-left over the plot.
+    clear(0, 0, 14, 8)
+    draw_string(px, 0, 0, f"{BANK}{SLOT}", font)
+
+    # Peak audio load, top-right over the plot.
+    cpu = f"{round(100 * t['stepsPerSample'] * CYCLES_PER_STEP / CYCLES_PER_SAMPLE)}%"
+    w = len(cpu) * 6
+    clear(127 - w, 0, w + 1, 8)
+    draw_string(px, 128 - w, 0, cpu, font)
+
+    draw_string(px, 0, 34, t["name"], font)
+    draw_string(px, 0, 44, f"{t['chaosLabel']}:{t['chaos']:.2f}", font)
+    draw_string(px, 64, 44, f"{t['charLabel']}:{t['char']:.2f}", font)
+    hz = t["playedHz"]
+    draw_string(px, 0, 54, (f"{hz:.1f}" if hz < 1000 else f"{round(hz)}") + "Hz", font)
+    draw_string(px, 64, 54, f"TAME {t['tame']:.2f}", font)
 
     big = img.resize((W * SCALE, H * SCALE), Image.NEAREST)
     rgb = Image.new("RGB", big.size, OFF)
@@ -90,7 +110,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "teensy_chaos_screen.png"
     rgb.save(out)
-    print(f"wrote {out}  ({rgb.size[0]}x{rgb.size[1]})")
+    print(f"wrote {out}  ({rgb.size[0]}x{rgb.size[1]}), load {cpu}, {t['name']} at {hz:.1f} Hz")
 
 
 if __name__ == "__main__":
