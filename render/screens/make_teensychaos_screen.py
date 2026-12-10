@@ -2,7 +2,7 @@
 
 Drawn as eurorack_modules/src/teensy_chaos/main.cpp draws it, from the engine itself:
 
-  A1 [ the last 96 points of the voice, top 32 rows ]  2%     bank and place; peak audio load
+  A1 [ the last 96 points of the voice, top 32 rows ]  6%     bank and place; peak audio load
   ROSSLER                                            (y=34)   the model (GATE at x=104 when gated)
   c:5.70      a:0.20                                 (y=44)   CHAOS and CHAR, with the model's labels
   27.5Hz      TAME 0.00                              (y=54)   the pitch playing, and TAME
@@ -15,9 +15,10 @@ TAME at 0 and TUNE fully down (27.5 Hz): the loop then catches about eight point
 the 96 dots trace the spiral. At 155 Hz (TUNE at noon) it catches under two a turn and the
 same screen is a scatter of dots.
 
-The load figure is worked out, not read from a module: the voice's steps per sample times the
-230 cycles a Rössler step costs on the Teensy (docs/TEENSY_CHAOS.md, bench of 2026-12-09),
-over the 13,605 cycles in one sample at 600 MHz and 44.1 kHz.
+The load figure is David's reading off the module's own screen on 2026-12-10, on Rössler with
+TUNE low: 6%. Worked out from the equations alone (one step a sample at the 230 cycles a
+Rössler step costs, over the 13,605 cycles in a sample) it would be 2%; the rest is the audio
+library's fixed work, which the screen's figure includes.
 
 Until 2026-12-10 this drew the Chaos firmware's screen (LORENZ, r, s, dt, dp); that is in git
 history.
@@ -49,8 +50,7 @@ CHAOS_CORE = Path.home() / "GitHub" / "eurorack_daisy_patch_init" / "common" / "
 # What the screen shows: bank A, first place.
 MODEL, BANK, SLOT = 0, "A", 1
 CHAOS, CHAR, HZ, TAME = 5.7, 0.2, 27.5, 0.0     # Rössler's c and a; TUNE fully down (A0)
-CYCLES_PER_STEP = 230                            # Rössler on the Teensy, measured
-CYCLES_PER_SAMPLE = 600e6 / 44100
+LOAD_PERCENT = 6                                 # read off the module's screen (David, 2026-12-10)
 
 
 def take() -> dict:
@@ -89,7 +89,7 @@ def main() -> None:
     draw_string(px, 0, 0, f"{BANK}{SLOT}", font)
 
     # Peak audio load, top-right over the plot.
-    cpu = f"{round(100 * t['stepsPerSample'] * CYCLES_PER_STEP / CYCLES_PER_SAMPLE)}%"
+    cpu = f"{LOAD_PERCENT}%"
     w = len(cpu) * 6
     clear(127 - w, 0, w + 1, 8)
     draw_string(px, 128 - w, 0, cpu, font)
