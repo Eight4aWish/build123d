@@ -24,7 +24,7 @@
       "x": 30.24,
       "y": 107.2,
       "kind": "button",
-      "label": "MODEL"
+      "label": "PITCHED"
     },
     {
       "x": 47.76,
@@ -42,7 +42,7 @@
       "x": 30.24,
       "y": 79.18,
       "kind": "button",
-      "label": "TAME MODE"
+      "label": "WILD"
     },
     {
       "x": 47.76,

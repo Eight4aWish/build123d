@@ -9,8 +9,9 @@ Eurorack specifies. Converted here to panel coordinates, x from the left edge an
 from the bottom:  x = x_kicad - 56.40,  y = 160.59 - y_kicad.
 
 The labels are Secret's (daisy_chaos/src/secret.cpp): knobs P1-P6 in two columns of three,
-each row's button between its knobs (B2 TAME MODE beside TAME, B3 ENV between AD and SR,
-swapped that way 2026-10-02). Jacks: the stock panel's CV1-CV6 taken as J3-J8, so the top
+each row's button between its knobs (B1 PITCHED, B2 WILD, B3 ENV between AD and SR). B1 and
+B2 are Secret 1.2.0's two lists of twelve models, lettered so by David on 2026-12-10; up to
+1.1.0 they read MODEL and TAME MODE. Jacks: the stock panel's CV1-CV6 taken as J3-J8, so the top
 row reads IN 1, V/OCT (J3), CHAOS (J5), X (J7), OUT L (J9) and the bottom row IN 2,
 GATE (J4), TAME (J6), Y (J8), OUT R (J10). J1/J2 are audio inputs Secret leaves unused,
 so they are unlabelled. Not drawn: the LED rings round each knob, which the series style
@@ -49,10 +50,10 @@ LAYOUT = {
     "controls": [
         # Knobs P1-P6 and buttons B1-B3, three rows: knob, button, knob.
         _c("knob", 69.16, 53.39, "TUNE", label_dy=_KNOB_DY, knob_kw=_KNOB),
-        _c("button", 86.64, 53.39, "MODEL"),
+        _c("button", 86.64, 53.39, "PITCHED"),
         _c("knob", 104.16, 53.39, "CHAOS", label_dy=_KNOB_DY, knob_kw=_KNOB),
         _c("knob", 69.16, 81.41, "CHAR", label_dy=_KNOB_DY, knob_kw=_KNOB),
-        _c("button", 86.64, 81.41, "TAME MODE"),
+        _c("button", 86.64, 81.41, "WILD"),
         _c("knob", 104.16, 81.39, "TAME", label_dy=_KNOB_DY, knob_kw=_KNOB),
         _c("knob", 69.16, 109.42, "AD", label_dy=_KNOB_DY, knob_kw=_KNOB),
         _c("button", 86.64, 109.42, "ENV"),

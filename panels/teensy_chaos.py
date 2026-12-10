@@ -1,7 +1,11 @@
-"""Chaos — 10HP 3x6 panel (derived from SVG print template).
+"""Secret (Teensy) — 10HP 3x6 panel (derived from SVG print template).
 
-Product name "Chaos" (previously "TeensyChaos"; renamed to avoid the Teensy
-trademark — the file keeps its hardware-descriptive name).
+Product name "Secret" since 2026-12-10 (David: render it with Secret as the module name, for
+the Secret video). The hardware ran the Chaos firmware until 2026-11-11 and the printed panel
+on the module still reads TeensyChaos, with RATE, DEPTH and ASGN where this file now has the
+Secret firmware's jobs for those controls: TUNE, TAME and TUNE CV (eurorack_modules
+docs/TEENSY_CHAOS.md). The file keeps its hardware-descriptive name; the old lettering is in
+git history.
 
 This script was created by extracting the true panel rectangle and feature locations
 from the provided KiCad/PCBNEW SVG output ("label template").
@@ -193,7 +197,7 @@ class FaceplateParams:
 
 	# Branding text (top and bottom)
 	brand_text_top: str = "Eight4aWish"
-	brand_text_bottom: str = "Chaos"
+	brand_text_bottom: str = "Secret"
 	brand_size: float = 4.0
 	brand_height: float = 0.2
 	brand_margin: float = 4.0
@@ -208,11 +212,11 @@ class FaceplateParams:
 		# Row 3:
 		"CHAOS",            "CHAOS",   "Y",
 		# Row 4:
-		"ASGN",           "RATE",  "OUT-L",
+		"TUNE",           "TUNE",  "OUT-L",
 		# Row 5:
 		"V/OCT",           "CHAR",  "OUT-R",
 		# Row 6 (bottom):
-		"GATE",           "DEPTH",  "AUD-IN",
+		"GATE",           "TAME",  "AUD-IN",
 	)
 	# Labels placed above each hole ("" for none)
 	hole_labels_above: tuple[str, ...] = (
