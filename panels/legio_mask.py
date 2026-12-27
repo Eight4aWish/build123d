@@ -16,7 +16,7 @@ control. A switch's upper name is its up position and its lower name its down po
 
 Run:  ./.venv/bin/python panels/legio_mask.py
 Writes exports/panels/legio_<app>_mask_base.stl and _labels.stl, a 1:1 paper template (.pdf, print at 100 %) and
-render/out/legio_masks/legio_<app>_mask.png, with legio_<app>_flat.png for the website. It stops if a label comes too near an opening, the edge, a rack screw's
+render/out/legio_masks/legio_<app>_mask.png. It stops if a label comes too near an opening, the edge, a rack screw's
 head or another label, or if the sheet gets too thin between two openings.
 """
 
@@ -193,44 +193,30 @@ def pictures(m: Mask, template: Path, preview: Path) -> None:
 	         ha="center", fontsize=8)
 	fig.savefig(template); plt.close(fig)
 
+	pad = 6
+	fig = plt.figure(figsize=((2 * W + 3 * pad) / 25.4 * 2, (H + 2 * pad) / 25.4 * 2), facecolor="#8a8a90")
+	ax = fig.add_axes((0, 0, 1, 1))
 	from matplotlib.transforms import Affine2D
-
-	def draw(ax, ox: float, fitted: bool, lw: float = 1.0, screws: bool = True) -> None:
-		"""The mask at x = ox; fitted, over the module with its hardware. lw scales the line widths."""
+	for n, fitted in enumerate((False, True)):
+		ox = n * (W + pad)
 		if fitted:
 			ax.add_patch(Box((ox, 0), W, H, facecolor="#b9babd"))
 		tr = Affine2D().translate(ox, 0)
 		for p, col in [(base, "#141416"), *[(q, "#f2f2f4") for q in labs]]:
 			ax.add_patch(PathPatch(p.transformed(tr), facecolor=col, edgecolor="none"))
 		if not fitted:
-			return
-		def hexnut(x, y, r): ax.add_patch(RegularPolygon((ox + x, H - y), 6, radius=r, facecolor="#8d8d92", edgecolor="#6a6a6e", lw=0.6 * lw))
+			continue
+		def hexnut(x, y, r): ax.add_patch(RegularPolygon((ox + x, H - y), 6, radius=r, facecolor="#8d8d92", edgecolor="#6a6a6e", lw=0.6))
 		def disc(x, y, r, col): ax.add_patch(Disc((ox + x, H - y), r, facecolor=col))
 		for x, y in JACKS.values(): hexnut(x, y, 4.5); disc(x, y, 3.0, "#c9c9cc"); disc(x, y, 1.8, "#050506")
 		for x, y in SWITCHES.values(): hexnut(x, y, 3.6); disc(x, y, 2.2, "#c9c9cc"); disc(x, y, 1.1, "#f0f0f0")
 		for k, (x, y) in KNOBS.items():
 			hexnut(x, y, 5.9); disc(x, y, 5.1, "#26262a")
-			if k != "encoder": ax.plot([ox + x, ox + x], [H - y + 1.2, H - y + 4.6], color="#f2f2f4", lw=2.4 * lw)
+			if k != "encoder": ax.plot([ox + x, ox + x], [H - y + 1.2, H - y + 4.6], color="#f2f2f4", lw=2.4)
 		for (x, y), col in zip(LEDS, ("#FF6000", "#404048")): disc(x, y, 1.5, col)
-		if screws:
-			for x, y in RACK: disc(x, y, m.head_d / 2, "#3a3a3f"); disc(x, y, m.head_d / 2 - 1.2, "#55555b")
-
-	pad = 6
-	fig = plt.figure(figsize=((2 * W + 3 * pad) / 25.4 * 2, (H + 2 * pad) / 25.4 * 2), facecolor="#8a8a90")
-	ax = fig.add_axes((0, 0, 1, 1))
-	for n, fitted in enumerate((False, True)):
-		draw(ax, n * (W + pad), fitted)
+		for x, y in RACK: disc(x, y, m.head_d / 2, "#3a3a3f"); disc(x, y, m.head_d / 2 - 1.2, "#55555b")
 	ax.set(xlim=(-pad, 2 * W + 2 * pad), ylim=(-pad, H + pad)); ax.axis("off")
 	fig.savefig(preview, dpi=130, facecolor=fig.get_facecolor()); plt.close(fig)
-
-	# The site's picture: the fitted mask alone, 2800 px tall like the other module pages', without the screw heads,
-	# which would hang over its edges.
-	fig = plt.figure(figsize=(W / 25.4, H / 25.4))
-	ax = fig.add_axes((0, 0, 1, 1))
-	draw(ax, 0, True, lw=0.5, screws=False)
-	ax.set(xlim=(0, W), ylim=(0, H)); ax.axis("off")
-	fig.savefig(preview.with_name(preview.stem.replace("_mask", "_flat") + ".png"), dpi=2800.5 / (H / 25.4), transparent=True)
-	plt.close(fig)
 
 
 def main() -> None:
