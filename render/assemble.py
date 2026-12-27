@@ -388,9 +388,11 @@ def _layout_labels(L: dict):
                         Text(txt, font_size=size, font="Arial", font_style=FontStyle.BOLD)
             extrude(to_extrude=sk.sketch, amount=0.2, mode=Mode.ADD)
 
+        # The brand lines sit 4.5 mm in from each end unless the panel's mounting holes are in the way
+        # (Noise Engineering's Legio has its four inboard): brand_top_y / brand_bottom_y move them.
         bs = L.get("brand_size", 3.4)
-        add(L.get("brand_top", ""), w / 2, h - 4.5, bs)
-        add(L.get("brand_bottom", ""), w / 2, 4.5, bs)
+        add(L.get("brand_top", ""), w / 2, L.get("brand_top_y", h - 4.5), bs)
+        add(L.get("brand_bottom", ""), w / 2, L.get("brand_bottom_y", 4.5), L.get("brand_bottom_size", bs))
         for c in L["controls"]:
             lbl = c.get("label", "")
             if lbl:
@@ -399,7 +401,8 @@ def _layout_labels(L: dict):
                     dy = -10.0 if c["kind"] in ("knob", "encoder") else -7.0
                 add(lbl, c["x"] + c.get("label_dx", 0.0), c["y"] + dy, c.get("label_size", 2.5))
             if c.get("label_above"):
-                add(c["label_above"], c["x"], c["y"] + c.get("above_dy", 6.5), c.get("label_size", 2.5))
+                add(c["label_above"], c["x"] + c.get("above_dx", c.get("label_dx", 0.0)),
+                    c["y"] + c.get("above_dy", 6.5), c.get("label_size", 2.5))
     return p.part
 
 

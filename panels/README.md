@@ -47,6 +47,7 @@ in [../exports/pcb/](../exports/pcb/).
 | `duallpg.py` | DualLPG (N8Synth) | 10HP, 3×6 | Dual low-pass-gate layout |
 | `esp32_clklinkrec.py` | ClkLinkRec (N8Synth, ESP32) | 4HP, 1×6 | Name maps to the matching eurorack firmware repo |
 | `ksoloti_biggenes.py` | Ksoloti Big Genes (Elements) | ~20HP | Approximate, render-only |
+| `legio_secret.py` | Secret on Legio (Noise Engineering's Legio) | 6HP | Render-only `LAYOUT` for the site, in the series style: hole centres are Noise Engineering's `panel.svg`, as `legio_mask.py`; Secret's names as the mask letters them. The Legio's mounting holes are inboard, so the brand lines sit inside them (`brand_top_y`, `brand_bottom_y`) |
 | `legio_mask.py` | Face masks for Noise Engineering's Legio, one per Eight4aWish firmware; Secret only so far | 30 x 128.5 mm, 1.0 mm | **Draft: not yet checked on the module or printed.** Held by the rack screws like Boy's masks below, over the Legio's own panel. Hole centres are Noise Engineering's; opening sizes are scaled off a photograph, so check the 1:1 paper template first. Labels are Arial Narrow Bold at our usual 2.3 mm capitals. Writes `legio_<app>_mask_base/labels.stl`, the template and a preview, `render/out/legio_masks/` |
 | `mkikick.py` | mkikick | 6HP, 2×6 | Derives `FaceplateParams` from `teensy_expander.py` |
 | `nanoesp32_corthex.py` | CortHex (N8Synth, Nano-ESP32) | 10HP, 3×6 | All 18 holes, no screen. Name maps to the matching eurorack repo |
