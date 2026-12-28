@@ -127,6 +127,8 @@ def material_library(manifest: dict) -> dict:
         "led_green_dome": make_material("led_green_dome", **{"Base Color": (0.0, 0.5, 0.07, 1), "Emission Color": (0.06, 0.8, 0.12, 1), "Emission Strength": 0.85, "Roughness": 0.08, "Coat Weight": 0.6}),
         "led_orange": make_material("led_orange", **{"Base Color": (0.5, 0.12, 0.0, 1), "Emission Color": (0.9, 0.24, 0.0, 1), "Emission Strength": 0.7, "Roughness": 0.25}),
         "led_orange_dome": make_material("led_orange_dome", **{"Base Color": (0.6, 0.15, 0.0, 1), "Emission Color": (0.95, 0.27, 0.0, 1), "Emission Strength": 0.85, "Roughness": 0.08, "Coat Weight": 0.6}),
+        "led_white": make_material("led_white", **{"Base Color": (0.55, 0.55, 0.57, 1), "Emission Color": (0.85, 0.85, 0.9, 1), "Emission Strength": 0.7, "Roughness": 0.25}),
+        "led_white_dome": make_material("led_white_dome", **{"Base Color": (0.62, 0.62, 0.64, 1), "Emission Color": (0.9, 0.9, 0.95, 1), "Emission Strength": 0.85, "Roughness": 0.08, "Coat Weight": 0.6}),
         # An unlit LED: a milky diffuser, no light of its own.
         "led_off": make_material("led_off", **{"Base Color": (0.22, 0.22, 0.23, 1), "Roughness": 0.35}),
         "led_off_dome": make_material("led_off_dome", **{"Base Color": (0.28, 0.28, 0.29, 1), "Roughness": 0.15, "Coat Weight": 0.6}),

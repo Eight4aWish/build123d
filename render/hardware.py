@@ -48,8 +48,9 @@ COL_LED_BLUE = (0.10, 0.25, 0.95)
 COL_LED_GREEN = (0.12, 0.85, 0.20)
 COL_LED_ORANGE = (0.95, 0.38, 0.02)
 COL_LED_OFF = (0.30, 0.30, 0.32)
+COL_LED_WHITE = (0.92, 0.92, 0.95)
 LED_PREVIEW = {"red": COL_LED_RED, "blue": COL_LED_BLUE, "green": COL_LED_GREEN,
-               "orange": COL_LED_ORANGE, "off": COL_LED_OFF}
+               "orange": COL_LED_ORANGE, "off": COL_LED_OFF, "white": COL_LED_WHITE}
 COL_PCB = (0.05, 0.20, 0.08)
 COL_GLASS = (0.02, 0.02, 0.03)
 

@@ -105,22 +105,22 @@
     {
       "x": 4.05,
       "y": 114.098,
-      "color": "orange"
+      "color": "white"
     },
     {
       "x": 26.91,
       "y": 114.098,
-      "color": "off"
+      "color": "orange"
     }
   ],
   "screens": [],
   "stl": {
     "panel": "panel.stl",
     "labels": "labels.stl",
+    "led_white": "led_white.stl",
+    "led_white_dome": "led_white_dome.stl",
     "led_orange": "led_orange.stl",
     "led_orange_dome": "led_orange_dome.stl",
-    "led_off": "led_off.stl",
-    "led_off_dome": "led_off_dome.stl",
     "knob": "knob.stl",
     "knob_cap": "knob_cap.stl",
     "knob_pointer": "knob_pointer.stl",

@@ -9,8 +9,9 @@ The labels are Secret's (eurorack_daisy_patch_init legio_chaos/src/engine.cpp), 
 the encoder CHAR (its job with both switches in the middle), knob 1 CHAOS and knob 2 TAME. The left switch is
 PITCH up and WILD down, the two banks; the right switch TUNE up and ENV down. Jacks: the gate (Noise Engineering's
 FSU) and the encoder's CV, which Secret takes as V/OCT, in silver; CV 1 (CHAOS) and CV 2 (TAME) in black; the
-outputs in red. The two audio inputs are unused, so they are unlabelled. The left LED is lit orange, Rossler's
-colour, as at power-on; the right LED is unlit, as it is before the first gate.
+outputs in red. The two audio inputs are unused, so they are unlabelled. The LEDs are as Secret on Legio v1.1.0
+plays with the left switch up: the left one white, the pitched bank, and the right one orange, Rossler's colour,
+the bank's first model.
 
 The Legio's mounting holes are inboard, at 7.74 and 22.98 mm, so the brand lines sit inside them: Secret between
 the top pair and the encoder, Eight4aWish above the bottom pair.
@@ -43,8 +44,8 @@ LAYOUT = {
     "brand_bottom_y": 6.3,
     "brand_bottom_size": 2.8,
     "controls": [
-        _c("led", 4.050, 14.402, color="orange"),
-        _c("led", 26.910, 14.402, color="off"),
+        _c("led", 4.050, 14.402, color="white"),
+        _c("led", 26.910, 14.402, color="orange"),
         _c("encoder", 15.480, 19.165, "CHAR"),
         _c("knob", 15.480, 37.262, "CHAOS", knob_kw=_KNOB),
         _c("knob", 15.480, 57.583, "TAME", knob_kw=_KNOB),
