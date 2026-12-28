@@ -1,0 +1,133 @@
+{
+  "module": "legio_joy",
+  "panel_w": 30.0,
+  "panel_h": 128.5,
+  "thickness": 2.0,
+  "base_color": [
+    0.028,
+    0.028,
+    0.032
+  ],
+  "label_color": [
+    0.92,
+    0.92,
+    0.93
+  ],
+  "holes": [
+    {
+      "x": 15.48,
+      "y": 109.335,
+      "kind": "encoder",
+      "label": "FM AMT"
+    },
+    {
+      "x": 15.48,
+      "y": 91.238,
+      "kind": "knob",
+      "label": "TIMBRE"
+    },
+    {
+      "x": 15.48,
+      "y": 70.917,
+      "kind": "knob",
+      "label": "COLOR"
+    },
+    {
+      "x": 4.05,
+      "y": 63.298,
+      "kind": "toggle",
+      "label": "5-8"
+    },
+    {
+      "x": 26.91,
+      "y": 63.298,
+      "kind": "toggle",
+      "label": "ENV"
+    },
+    {
+      "x": 15.48,
+      "y": 52.63,
+      "kind": "jack",
+      "label": "GATE",
+      "nut": "nut_silver"
+    },
+    {
+      "x": 5.161,
+      "y": 45.518,
+      "kind": "jack",
+      "label": "V/OCT",
+      "nut": "nut_silver"
+    },
+    {
+      "x": 24.846,
+      "y": 45.518,
+      "kind": "jack",
+      "label": "COLOR",
+      "nut": "nut_black"
+    },
+    {
+      "x": 15.48,
+      "y": 38.152,
+      "kind": "jack",
+      "label": "TIMBRE",
+      "nut": "nut_black"
+    },
+    {
+      "x": 5.161,
+      "y": 30.278,
+      "kind": "jack",
+      "label": "FM",
+      "nut": "nut_black"
+    },
+    {
+      "x": 24.846,
+      "y": 30.278,
+      "kind": "jack",
+      "label": "OUT-L",
+      "nut": "nut_red"
+    },
+    {
+      "x": 5.161,
+      "y": 16.308,
+      "kind": "jack",
+      "label": "",
+      "nut": "nut_black"
+    },
+    {
+      "x": 24.846,
+      "y": 16.308,
+      "kind": "jack",
+      "label": "OUT-R",
+      "nut": "nut_red"
+    }
+  ],
+  "leds": [
+    {
+      "x": 4.05,
+      "y": 114.098,
+      "color": "white"
+    },
+    {
+      "x": 26.91,
+      "y": 114.098,
+      "color": "orange"
+    }
+  ],
+  "screens": [],
+  "stl": {
+    "panel": "panel.stl",
+    "labels": "labels.stl",
+    "led_white": "led_white.stl",
+    "led_white_dome": "led_white_dome.stl",
+    "led_orange": "led_orange.stl",
+    "led_orange_dome": "led_orange_dome.stl",
+    "knob": "knob.stl",
+    "knob_cap": "knob_cap.stl",
+    "knob_pointer": "knob_pointer.stl",
+    "toggle": "toggle.stl",
+    "nut_silver": "nut_silver.stl",
+    "jack_body": "jack_body.stl",
+    "nut_black": "nut_black.stl",
+    "nut_red": "nut_red.stl"
+  }
+}
