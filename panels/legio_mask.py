@@ -1,4 +1,4 @@
-"""Face masks for Noise Engineering's Legio: one per Eight4aWish firmware. Secret first.
+"""Face masks for Noise Engineering's Legio, one per firmware: Secret, Joy, and Noise Engineering's own Snare Legio.
 
 David's idea (2026-12-21): a thin sheet over the module's own panel, as Boy's masks (teensy_move_reva_mask.py),
 held by the four rack screws. Take the screws out, slip it over the knobs, put them back: no knob or nut comes off,
@@ -13,6 +13,12 @@ jacks and the switches sit too near the edge for a closed hole, so theirs run ou
 Lettering: capitals 2.3 mm tall, as our other panels (3.2 mm type); NE's are 1.6 mm. Arial Bold is too wide for the
 gaps on a 6HP panel, so the labels are Arial Narrow Bold and only the name is Arial Bold. Each name sits under its
 control. A switch's upper name is its up position and its lower name its down position; the middle is normal play.
+A switch with one name, as on Noise Engineering's own firmwares, has it below, where their panels put it.
+
+Snare is Noise Engineering's Snare Legio, for David's own module (2026-12-29). Its names are theirs, from their panel
+(noiseengineering.us/panels/snare_legio.webp) and manual, in our capitals: the encoder Pitch/Mute, Decay and Noise on
+the knobs and their CV jacks, the switches Impact and Wire, the jacks Hit (the gate), Pitch, Mix L/R in and Out L/R.
+It carries no Eight4aWish lines: the firmware is theirs.
 
 Run:  ./.venv/bin/python panels/legio_mask.py
 Writes exports/panels/legio_<app>_mask_base.stl and _labels.stl, a 1:1 paper template (.pdf, print at 100 %) and
@@ -46,8 +52,9 @@ JACKS = {"gate": (15.480, 75.870), "enc": (5.161, 82.982), "cv2": (24.846, 82.98
 class Mask:
 	app: str
 	under: dict[str, str]                 # name under a knob or a jack; leave out what the app doesn't use
-	switch: dict[str, tuple[str, str]]    # (up, down)
+	switch: dict[str, tuple[str, str] | str]   # (up, down), or one name below the switch
 	brand: tuple[str, ...] = ("Eight", "4a", "Wish")
+	leds: tuple[str, str] = ("#404048", "#404048")   # the preview's LEDs, left and right, as the firmware plays
 	thickness: float = 1.0
 	label_height: float = 0.2
 	knob_d: float = 12.8                  # NE's photograph: 12.8
@@ -64,12 +71,32 @@ class Mask:
 	min_web: float = 1.5
 
 
-MASKS = {"secret": Mask(
-	app="Secret",
-	under={"encoder": "CHAR", "knob1": "CHAOS", "knob2": "TAME", "gate": "GATE", "enc": "V/OCT", "cv1": "CHAOS",
-	       "cv2": "TAME", "out_l": "OUT L", "out_r": "OUT R"},
-	switch={"left": ("PITCH", "WILD"), "right": ("TUNE", "ENV")},
-)}
+MASKS = {
+	"secret": Mask(
+		app="Secret",
+		under={"encoder": "CHAR", "knob1": "CHAOS", "knob2": "TAME", "gate": "GATE", "enc": "V/OCT", "cv1": "CHAOS",
+		       "cv2": "TAME", "out_l": "OUT L", "out_r": "OUT R"},
+		switch={"left": ("PITCH", "WILD"), "right": ("TUNE", "ENV")},
+		leds=("#f2f2f4", "#FF6000"),   # the pitched bank, white; its first model, orange
+	),
+	"joy": Mask(
+		app="Joy",
+		under={"encoder": "FM AMT", "knob1": "TIMBRE", "knob2": "COLOR", "gate": "GATE", "enc": "V/OCT",
+		       "cv1": "TMBR", "cv2": "COLR", "in_l": "FM", "out_l": "OUT L", "out_r": "OUT R"},
+		# The jacks' names shortened, as Joy's patch.Init panel does (daisy_braids.py: TMBR): TIMBRE runs into
+		# the audio jacks either side of CV 1's name, and COLOR into CV 1's opening.
+		switch={"left": ("1-4", "5-8"), "right": ("TUNE", "ENV")},
+		leds=("#f2f2f4", "#FF6000"),   # ANALOG, white; CSAW, orange
+	),
+	"snare": Mask(
+		app="Snare",
+		under={"encoder": "PITCH/MUTE", "knob1": "DECAY", "knob2": "NOISE", "gate": "HIT", "enc": "PITCH",
+		       "cv1": "DECAY", "cv2": "NOISE", "in_l": "MIX L", "out_l": "OUT L", "in_r": "MIX R", "out_r": "OUT R"},
+		switch={"left": "IMPACT", "right": "WIRE"},
+		brand=(),
+		leds=("#00FF40", "#f2f2f4"),   # Snare Legio's boot colours, green and white
+	),
+}
 
 
 def _opening(x: float, y: float, d: float, notch: bool):
@@ -118,9 +145,11 @@ def labels(m: Mask) -> list[tuple[str, object]]:
 		if k == "cv1":
 			x = 15.0                      # midway between the audio jacks either side of its name
 		out.append(put(txt, x, y + r + cap / 2))
-	for k, (up, down) in m.switch.items():
+	for k, names in m.switch.items():
 		x, y = SWITCHES[k]
-		out.append(put(up, x, y - m.switch_d / 2 - m.gap - cap / 2))
+		up, down = (None, names) if isinstance(names, str) else names
+		if up:
+			out.append(put(up, x, y - m.switch_d / 2 - m.gap - cap / 2))
 		out.append(put(down, x, y + m.switch_d / 2 + m.gap + cap / 2))
 	out.append((m.app, _text(m.app, W / 2, 10.35, m.name_size, "Arial")))
 	for i, line in enumerate(m.brand):    # between the audio jacks, clear of the knurled screws
@@ -213,7 +242,7 @@ def pictures(m: Mask, template: Path, preview: Path) -> None:
 		for k, (x, y) in KNOBS.items():
 			hexnut(x, y, 5.9); disc(x, y, 5.1, "#26262a")
 			if k != "encoder": ax.plot([ox + x, ox + x], [H - y + 1.2, H - y + 4.6], color="#f2f2f4", lw=2.4)
-		for (x, y), col in zip(LEDS, ("#FF6000", "#404048")): disc(x, y, 1.5, col)
+		for (x, y), col in zip(LEDS, m.leds): disc(x, y, 1.5, col)
 		for x, y in RACK: disc(x, y, m.head_d / 2, "#3a3a3f"); disc(x, y, m.head_d / 2 - 1.2, "#55555b")
 	ax.set(xlim=(-pad, 2 * W + 2 * pad), ylim=(-pad, H + pad)); ax.axis("off")
 	fig.savefig(preview, dpi=130, facecolor=fig.get_facecolor()); plt.close(fig)
