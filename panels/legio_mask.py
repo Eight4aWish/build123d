@@ -10,9 +10,11 @@ Every hole centre is Noise Engineering's, from `panel.svg` in the "Printable Pan
 their photograph of a fitted overlay and still to be checked on the module with the 1:1 paper template. The side
 jacks and the switches sit too near the edge for a closed hole, so theirs run out through it, as on NE's overlays.
 
-Lettering: capitals 2.3 mm tall, as our other panels (3.2 mm type); NE's are 1.6 mm. Arial Bold is too wide for the
-gaps on a 6HP panel, so the labels are Arial Narrow Bold and only the name is Arial Bold. Each name sits under its
-control. A switch's upper name is its up position and its lower name its down position; the middle is normal play.
+Lettering: as Boy's masks, Arial Bold, 3.2 mm type for the labels (capitals 2.3 mm tall) and 4.0 mm for the name; NE's
+capitals are 1.6 mm. A label too wide for its gap on a 6HP panel is set in Arial Narrow Bold at the same size
+(`narrow`), so no name is shortened: CHAOS and DECAY between the audio jacks, and a switch's upper name beside the
+lower knob (David, 2026-12-29: like for like with Boy, not larger). Each name sits under its control. A switch's
+upper name is its up position and its lower name its down position; the middle is normal play.
 A switch with one name, as on Noise Engineering's own firmwares, has it below, where their panels put it.
 
 Snare is Noise Engineering's Snare Legio, for David's own module (2026-12-29). Its names are theirs, from their panel
@@ -55,6 +57,8 @@ class Mask:
 	switch: dict[str, tuple[str, str] | str]   # (up, down), or one name below the switch
 	brand: tuple[str, ...] = ("Eight", "4a", "Wish")
 	leds: tuple[str, str] = ("#404048", "#404048")   # the preview's LEDs, left and right, as the firmware plays
+	narrow: tuple[str, ...] = ()          # labels in Arial Narrow Bold: a key of `under`, or "<switch>_up"/"_down"
+	nudge: dict[str, tuple[float, float]] | None = None   # a label moved (right, down) by mm, keyed as `narrow`
 	thickness: float = 1.0
 	label_height: float = 0.2
 	knob_d: float = 12.8                  # NE's photograph: 12.8
@@ -62,7 +66,8 @@ class Mask:
 	switch_d: float = 8.8                 # 8.7
 	led_d: float = 3.5
 	head_d: float = 11.0                  # David's knurled rack screws
-	font: str = "Arial Narrow"
+	font: str = "Arial"
+	narrow_font: str = "Arial Narrow"
 	size: float = 3.2
 	name_size: float = 4.0
 	gap: float = 0.7                      # a knob's or switch's opening to its name
@@ -78,6 +83,7 @@ MASKS = {
 		       "cv2": "TAME", "out_l": "OUT L", "out_r": "OUT R"},
 		switch={"left": ("PITCH", "WILD"), "right": ("TUNE", "ENV")},
 		leds=("#f2f2f4", "#FF6000"),   # the pitched bank, white; its first model, orange
+		narrow=("cv1", "left_up", "right_up"),
 	),
 	"joy": Mask(
 		app="Joy",
@@ -87,6 +93,8 @@ MASKS = {
 		# the audio jacks either side of CV 1's name, and COLOR into CV 1's opening.
 		switch={"left": ("1-4", "5-8"), "right": ("TUNE", "ENV")},
 		leds=("#f2f2f4", "#FF6000"),   # ANALOG, white; CSAW, orange
+		narrow=("right_up",),
+		nudge={"cv2": (0.3, 0.0)},     # COLR out towards the edge, clear of CV 1's opening
 	),
 	"snare": Mask(
 		app="Snare",
@@ -95,6 +103,8 @@ MASKS = {
 		switch={"left": "IMPACT", "right": "WIRE"},
 		brand=(),
 		leds=("#00FF40", "#f2f2f4"),   # Snare Legio's boot colours, green and white
+		narrow=("cv1", "cv2"),
+		nudge={"left_down": (0.0, -0.1)},   # IMPACT up, clear of the gate jack
 	),
 }
 
@@ -132,8 +142,9 @@ def labels(m: Mask) -> list[tuple[str, object]]:
 	cap = _text("H", 0, 0, m.size, m.font).bounding_box().size.Y
 	keep = m.min_gap + 0.05
 
-	def put(txt, x, y):
-		t = _text(txt, x, y, m.size, m.font)
+	def put(key, txt, x, y):
+		nx, ny = (m.nudge or {}).get(key, (0.0, 0.0))
+		t = _text(txt, x + nx, y + ny, m.size, m.narrow_font if key in m.narrow else m.font)
 		b = t.bounding_box()   # nudged in from the edge if it would run too near it
 		dx = max(keep - b.min.X, 0) - max(b.max.X - (W - keep), 0)
 		return (txt, t.moved(Location((dx, 0, 0))))
@@ -142,15 +153,15 @@ def labels(m: Mask) -> list[tuple[str, object]]:
 	for k, txt in m.under.items():
 		x, y = KNOBS.get(k) or JACKS[k]
 		r = m.knob_d / 2 + m.gap if k in KNOBS else m.jack_d / 2 + m.jack_gap
-		if k == "cv1":
-			x = 15.0                      # midway between the audio jacks either side of its name
-		out.append(put(txt, x, y + r + cap / 2))
+		if k in ("gate", "cv1"):
+			x = 15.0                      # midway between the side jacks either side of its name
+		out.append(put(k, txt, x, y + r + cap / 2))
 	for k, names in m.switch.items():
 		x, y = SWITCHES[k]
 		up, down = (None, names) if isinstance(names, str) else names
 		if up:
-			out.append(put(up, x, y - m.switch_d / 2 - m.gap - cap / 2))
-		out.append(put(down, x, y + m.switch_d / 2 + m.gap + cap / 2))
+			out.append(put(f"{k}_up", up, x, y - m.switch_d / 2 - m.gap - cap / 2))
+		out.append(put(f"{k}_down", down, x, y + m.switch_d / 2 + m.gap + cap / 2))
 	out.append((m.app, _text(m.app, W / 2, 10.35, m.name_size, "Arial")))
 	for i, line in enumerate(m.brand):    # between the audio jacks, clear of the knurled screws
 		out.append((line, _text(line, 15.0, 103.2 + 4.0 * i, m.size, "Arial")))
